@@ -316,3 +316,9 @@ figure:hover .portrait-tone, [data-clip]:hover .portrait-tone { filter: saturate
 .no-scrollbar::-webkit-scrollbar { display: none; }
 input[type='search']::-webkit-search-cancel-button { display: none; }
 
+
+/* セルフチェック：答えるたびに次の画面がやさしく入れ替わる */
+.selfcheck-in { animation: selfcheckIn .6s cubic-bezier(.16,1,.3,1) both; }
+@keyframes selfcheckIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.selfcheck-bar { animation: selfcheckBar 1.2s cubic-bezier(.16,1,.3,1) both; transform-origin: left; }
+@keyframes selfcheckBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }

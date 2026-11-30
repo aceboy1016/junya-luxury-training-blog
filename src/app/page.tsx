@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import Preloader from '@/components/motion/Preloader'
 import MotionProvider from '@/components/motion/MotionProvider'
 import TokyoClock from '@/components/motion/TokyoClock'
+import SelfCheck from '@/components/SelfCheck'
 
 export const metadata: Metadata = {
   title: 'コンディショニング・パーソナルトレーニング',
@@ -182,6 +183,10 @@ export default function Home() {
                   変化を実感するから、自然と続けたくなる。
                   <br />
                   根本から改善するアプローチで、見た目も体調も確実に。
+                  <a href="#self-check" className="mt-5 flex w-fit items-center gap-3 text-[15px] font-bold text-breeze-600 group">
+                    <span className="w-8 h-8 rounded-full bg-breeze-500 text-white inline-flex items-center justify-center text-xs transition-transform duration-500 group-hover:translate-y-0.5" aria-hidden>↓</span>
+                    <span className="link-underline">30秒セルフチェックをしてみる</span>
+                  </a>
                 </p>
                 <Link
                   data-hero="fade"
@@ -230,6 +235,32 @@ export default function Home() {
                 Tokyo <TokyoClock />
               </span>
               <span className="scroll-cue" aria-hidden />
+            </div>
+          </div>
+        </section>
+
+        {/* ─── Self Check（ヒーロー直後の体験。10セクションの番号には含めない） ─── */}
+        <section id="self-check" className="relative bg-breeze-50 px-5 md:px-10 py-24 md:py-36 overflow-hidden">
+          <div className="hero-glow" aria-hidden />
+          <div className="relative grid grid-cols-12 gap-x-6 gap-y-12 items-start">
+            <div className="col-span-12 lg:col-span-4 lg:sticky lg:top-32">
+              <div data-reveal className="flex items-center gap-4 font-outfit text-[11px] font-semibold tracking-[0.3em] uppercase text-zinc-500">
+                <span className="h-px w-10 bg-zinc-300" />
+                <span>Self Check</span>
+              </div>
+              <h2 data-split className="mt-8 font-bold tracking-[-0.03em] leading-[1.2] text-[clamp(2.25rem,4.6vw,4rem)]">
+                30秒で、
+                <br />
+                今のカラダを
+                <br />
+                チェック。
+              </h2>
+              <p data-reveal className="mt-8 text-base md:text-lg leading-[1.9] text-zinc-600 max-w-md">
+                どこから始めればいいか、わからない。そんな方のために、7つの質問で「最初の一歩」をお伝えします。
+              </p>
+            </div>
+            <div data-reveal className="col-span-12 lg:col-span-8">
+              <SelfCheck />
             </div>
           </div>
         </section>
