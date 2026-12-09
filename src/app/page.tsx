@@ -116,9 +116,8 @@ const skills = [
 ]
 
 const contacts = [
-  { t: 'Googleフォーム', e: 'Form', d: '体験のご予約やご質問など、お気軽にお問い合わせください。', href: siteConfig.contact.googleForm },
-  { t: 'LINE公式', e: 'LINE', d: 'チャットで迅速に対応します。まずはお友だち追加から。', href: siteConfig.contact.line },
-  { t: 'メール', e: 'Mail', d: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
+  { t: 'LINEで相談・お申し込み', e: 'LINE', d: 'お友だち追加後、トークからご連絡ください。', href: siteConfig.contact.line },
+  { t: 'メールで相談・お申し込み', e: 'Mail', d: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
 ].filter((contact) => Boolean(contact.href))
 
 /* ──────────────────────────────────────────
@@ -189,7 +188,7 @@ export default function Home() {
                   data-cursor="Book"
                   className="btn-circle btn-circle--light group shrink-0"
                 >
-                  <span className="relative z-10 font-outfit text-[11px] font-semibold tracking-[0.25em] uppercase">Book a Session</span>
+                  <span className="relative z-10 font-outfit text-[11px] font-semibold tracking-[0.25em] uppercase">初回の相談・お申し込み</span>
                 </Link>
               </div>
             </div>
@@ -667,13 +666,18 @@ export default function Home() {
             <Label index="10">
               Contact
             </Label>
-            <h2 className="sr-only">CONTACT</h2>
+            <h2 className="sr-only">初回の相談・お申し込み</h2>
             <p data-split className="mt-10 font-bold tracking-[-0.035em] leading-[1.08] text-[clamp(3rem,10vw,9rem)]">
               さあ、
               <br />
               「したい！」を
               <br />
               はじめよう。
+            </p>
+            <p className="mt-8 max-w-xl text-base leading-relaxed">
+              初回セッションは60分、13,200円（税込）です。
+              LINEまたはメールで、ご希望のスタジオ（半蔵門・恵比寿）と希望日時をお知らせください。
+              こちらからの返信で予約が確定します。
             </p>
 
             <ul className="mt-20 md:mt-28 border-t border-deep/15">
