@@ -1,4 +1,5 @@
 import { siteConfig } from '@/config/site'
+import { bookingMessage } from '@/config/booking'
 import { studios } from '@/config/studios'
 import { Metadata } from 'next'
 import Image from 'next/image'
@@ -8,6 +9,7 @@ import Footer from '@/components/Footer'
 import Preloader from '@/components/motion/Preloader'
 import MotionProvider from '@/components/motion/MotionProvider'
 import TokyoClock from '@/components/motion/TokyoClock'
+import { BookingContactLink, BookingMessageTemplate } from '@/components/BookingContact'
 
 export const metadata: Metadata = {
   title: 'コンディショニング・パーソナルトレーニング',
@@ -104,9 +106,17 @@ const skills = [
 ]
 
 const contacts = [
-  { t: 'LINEで相談・お申し込み', e: 'LINE', d: 'お友だち追加後、トークからご連絡ください。', href: siteConfig.contact.line },
-  { t: 'メールで相談・お申し込み', e: 'Mail', d: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
-].filter((contact) => Boolean(contact.href))
+  { channel: 'line', t: 'LINEで相談・お申し込み', e: 'LINE', d: 'お友だち追加後、トークからご連絡ください。', href: siteConfig.contact.line },
+  {
+    channel: 'email',
+    t: 'メールで相談・お申し込み',
+    e: 'Mail',
+    d: 'ひな形が入ったメールを開きます。',
+    href: siteConfig.contact.email
+      ? `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent('初回セッションのお申し込み')}&body=${encodeURIComponent(bookingMessage.replace(/\n/g, '\r\n'))}`
+      : '',
+  },
+] as const
 
 /* ──────────────────────────────────────────
    Parts
@@ -670,11 +680,12 @@ export default function Home() {
             <a href="#first-session-faq" className="mt-4 inline-block py-2 text-sm font-semibold underline underline-offset-4">
               初回セッションのよくある質問
             </a>
+            <BookingMessageTemplate />
 
             <ul className="mt-20 md:mt-28 border-t border-deep/15">
-              {contacts.map((c) => (
-                <li key={c.t}>
-                  <a href={c.href} data-cursor="Open" className="contact-row group relative grid grid-cols-[1fr_auto] md:grid-cols-[12rem_1fr_auto] items-center gap-x-6 gap-y-2 py-8 md:py-10 border-b border-deep/15 overflow-hidden">
+              {contacts.filter((contact) => Boolean(contact.href)).map((c) => (
+                <li key={c.channel}>
+                  <BookingContactLink channel={c.channel} href={c.href} data-cursor="Open" className="contact-row group relative grid grid-cols-[1fr_auto] md:grid-cols-[12rem_1fr_auto] items-center gap-x-6 gap-y-2 py-8 md:py-10 border-b border-deep/15 overflow-hidden">
                     <span className="relative z-10 font-outfit text-[11px] font-semibold tracking-[0.3em] uppercase text-navy-400 group-hover:text-white/60 transition-colors duration-500 col-span-2 md:col-span-1">
                       {c.e}
                     </span>
@@ -683,7 +694,7 @@ export default function Home() {
                       <span className="block mt-2 text-sm text-zinc-600 group-hover:text-white/70 transition-colors duration-500">{c.d}</span>
                     </span>
                     <span className="relative z-10 text-3xl md:text-5xl font-outfit font-light transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:text-white group-hover:-rotate-45">→</span>
-                  </a>
+                  </BookingContactLink>
                 </li>
               ))}
             </ul>
