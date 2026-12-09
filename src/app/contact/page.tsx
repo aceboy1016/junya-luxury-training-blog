@@ -1,4 +1,5 @@
 import { siteConfig } from '@/config/site'
+import { studios } from '@/config/studios'
 import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -18,21 +19,6 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
-  const studios = [
-    {
-      name: 'HALLEL HANZOMON',
-      address: '〒102-0082 東京都千代田区一番町10-8 一番町ウエストビルB1',
-      access: '東京メトロ半蔵門線「半蔵門駅」4番出口から徒歩2分',
-      image: '/hallel-hanzomon.jpg'
-    },
-    {
-      name: 'HALLEL EBISU',
-      address: '〒150-0022 東京都渋谷区恵比寿南2-3-11 グレース青山2F',
-      access: 'JR・東京メトロ日比谷線「恵比寿駅」西口から徒歩3分',
-      image: '/hallel-ebisu.jpg'
-    }
-  ]
-
   return (
     <>
       <Header />
@@ -153,9 +139,9 @@ export default function ContactPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
               {studios.map(studio => (
-                <div key={studio.name} className="group">
+                <div key={studio.slug} className="group">
                   <div className="aspect-video relative overflow-hidden bg-zinc-200 grayscale group-hover:grayscale-0 transition-all duration-1000 mb-8">
-                    <Image src={studio.image} alt={studio.name} fill className="object-cover transform group-hover:scale-105 transition-transform duration-1000" />
+                    <Image src={`/hallel-${studio.slug}.jpg`} alt={studio.name} fill className="object-cover transform group-hover:scale-105 transition-transform duration-1000" />
                   </div>
                   <div className="space-y-6">
                     <h3 className="text-2xl font-black text-navy-500 uppercase tracking-tighter font-outfit">{studio.name}</h3>
@@ -164,7 +150,7 @@ export default function ContactPage() {
                         <i className="ri-map-pin-2-line text-lg text-navy-300" />
                         <div>
                           <p className="mb-2">Address</p>
-                          <p className="text-navy-500 normal-case tracking-normal text-xs">{studio.address}</p>
+                          <p className="text-navy-500 normal-case tracking-normal text-xs">〒{studio.postalCode} 東京都{studio.addressLocality}{studio.streetAddress}</p>
                         </div>
                       </div>
                       <div className="flex items-start space-x-3">

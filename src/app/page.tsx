@@ -1,4 +1,5 @@
 import { siteConfig } from '@/config/site'
+import { studios } from '@/config/studios'
 import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -48,25 +49,12 @@ const flow: { n: string; t: string; e: string; d: string; img?: string; alt?: st
   { n: '04', t: 'コンディション', e: 'Condition', d: 'お悩みやカラダの問題を解決するための、具体的なアプローチを開始します。', img: '/flow/04.webp', alt: 'トレーナーのサポートで股関節のストレッチを行うイメージ' },
 ]
 
-const studios = [
-  {
-    key: 'Hanzomon',
-    name: 'HALLEL 半蔵門店',
-    addr: '〒102-0082 東京都千代田区一番町10-8 一番町ウエストビルB1',
-    station: '半蔵門駅',
-    min: '2',
-    coord: '35.6852° N / 139.7413° E',
-    map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('東京都千代田区一番町10-8 一番町ウエストビル'),
-  },
-  {
-    key: 'Ebisu',
-    name: 'HALLEL 恵比寿店',
-    addr: '〒150-0022 東京都渋谷区恵比寿南2-3-11 グレース青山2F',
-    station: '恵比寿駅',
-    min: '3',
-    coord: '35.6467° N / 139.7101° E',
-    map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('東京都渋谷区恵比寿南2-3-11'),
-  },
+const firstSessionFaq = [
+  { question: '何を持っていけばいいですか？', answer: '飲み物とタオルをご持参ください。両店舗にウェア・タオル・シューズのレンタルがあります。室内シューズやレンタルについては、お申し込み時にご確認ください。' },
+  { question: 'どんな服装がいいですか？', answer: 'Tシャツやストレッチのきくパンツなど、動きやすい服装がおすすめです。両店舗に更衣室があります。' },
+  { question: 'トレーニング初心者でも大丈夫ですか？', answer: 'はい。初回はカウンセリングと動きの確認から始め、運動経験や目標に合わせて内容を調整します。' },
+  { question: '支払いはどうすればいいですか？', answer: '初回は60分13,200円（税込）です。お支払いは当日のカード払いのみです。' },
+  { question: '日程変更やキャンセルはどうすればいいですか？', answer: 'キャンセルはご予約の前日23:00までに、お申し込み時のLINEまたはメールへご連絡ください。日程変更のご相談も同じ窓口で承ります。' },
 ]
 
 const pricing = {
@@ -389,7 +377,7 @@ export default function Home() {
           <div className="mt-20 md:mt-28 grid grid-cols-1 lg:grid-cols-2 gap-6">
             {studios.map((s) => (
               <a
-                key={s.key}
+                key={s.slug}
                 href={s.map}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -400,22 +388,22 @@ export default function Home() {
                 <div className="studio-grid" aria-hidden />
                 <div className="relative h-full flex flex-col justify-between min-h-[inherit]">
                   <div className="flex justify-between font-outfit text-[10px] tracking-[0.3em] uppercase opacity-55">
-                    <span>{s.coord}</span>
+                    <span>Google Maps</span>
                     <span className="transition-transform duration-700 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
                   </div>
 
                   <div>
                     <p className="font-outfit font-bold uppercase tracking-[-0.06em] leading-[0.85] text-[clamp(3rem,6.8vw,7rem)] studio-word">
-                      {s.key}
+                      {s.slug}
                     </p>
                     <div className="mt-8 md:mt-10 grid grid-cols-[1fr_auto] items-end gap-6 border-t border-deep/15 group-hover:border-white/30 transition-colors duration-700 pt-6">
                       <div>
                         <h3 className="text-xl md:text-2xl font-black tracking-tight">{s.name}</h3>
-                        <p className="mt-2 text-sm opacity-60 leading-relaxed">{s.addr}</p>
+                        <p className="mt-2 text-sm opacity-60 leading-relaxed">〒{s.postalCode} 東京都{s.addressLocality}{s.streetAddress}</p>
                       </div>
                       <p className="text-right">
                         <span className="block font-outfit font-black text-5xl md:text-6xl tracking-[-0.05em] leading-none">
-                          {s.min}
+                          {s.minutes}
                           <span className="text-lg font-semibold tracking-normal ml-1">min</span>
                         </span>
                         <span className="text-xs opacity-60">{s.station} 徒歩</span>
@@ -676,9 +664,12 @@ export default function Home() {
             </p>
             <p className="mt-8 max-w-xl text-base leading-relaxed">
               初回セッションは60分、13,200円（税込）です。
-              LINEまたはメールで、ご希望のスタジオ（半蔵門・恵比寿）と希望日時をお知らせください。
+              LINEまたはメールで、ご希望のスタジオ（HALLEL 恵比寿店・HALLEL 半蔵門店）と希望日時をお知らせください。
               こちらからの返信で予約が確定します。
             </p>
+            <a href="#first-session-faq" className="mt-4 inline-block py-2 text-sm font-semibold underline underline-offset-4">
+              初回セッションのよくある質問
+            </a>
 
             <ul className="mt-20 md:mt-28 border-t border-deep/15">
               {contacts.map((c) => (
@@ -696,6 +687,36 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            <section id="first-session-faq" aria-labelledby="first-session-faq-title" className="mt-14 md:mt-20 max-w-3xl scroll-mt-24">
+              <h3 id="first-session-faq-title" className="mb-4 text-xl font-bold md:text-2xl">初回セッションのよくある質問</h3>
+              <div className="border-y border-deep/15">
+                {firstSessionFaq.map(({ question, answer }) => (
+                  <details key={question} className="group border-b border-deep/15">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-bold md:text-base [&::-webkit-details-marker]:hidden">
+                      {question}
+                      <span aria-hidden="true" className="shrink-0 text-lg group-open:rotate-45">+</span>
+                    </summary>
+                    <p className="pb-4 pr-5 text-sm leading-relaxed text-zinc-700">{answer}</p>
+                  </details>
+                ))}
+                <details className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-bold md:text-base [&::-webkit-details-marker]:hidden">
+                    どの店舗で受けられますか？
+                    <span aria-hidden="true" className="shrink-0 text-lg group-open:rotate-45">+</span>
+                  </summary>
+                  <ul className="space-y-4 pb-4 pr-5 text-sm leading-relaxed text-zinc-700">
+                    {studios.map((studio) => (
+                      <li key={studio.slug}>
+                        <a href={studio.official} className="font-bold underline underline-offset-4">{studio.name}の公式案内</a>
+                        <p>東京都{studio.addressLocality}{studio.streetAddress}</p>
+                        <p>{studio.access}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            </section>
           </div>
         </section>
       </main>
