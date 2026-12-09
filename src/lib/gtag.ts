@@ -72,3 +72,9 @@ export const trackContactFormSubmit = () => {
     event_label: 'Contact Form',
   })
 }
+
+export const trackBookingContactClick = (channel: 'line' | 'email') => {
+  event(channel === 'line' ? 'booking_line_click' : 'booking_email_click', {
+    event_category: 'Booking',
+  })
+}
