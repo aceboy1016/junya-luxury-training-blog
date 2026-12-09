@@ -35,6 +35,7 @@ npm start
 | `SANITY_REVALIDATE_SECRET` | Sanity Webhook と一致するランダムな秘密文字列。サーバー専用 |
 | `NEXT_PUBLIC_SITE_URL` | サイトの正式URL。未設定時は `https://junya-luxury-training-blog.vercel.app` |
 | `NEXT_PUBLIC_GA_ID` | 任意のGA4測定ID。未設定ならGAは読み込まない |
+| `NEXT_PUBLIC_BOOKING_GA_ID` | 任意の申込み計測用GA4測定ID。トップページのLINE・メールボタンのイベントをこの測定先に送る |
 | `GOOGLE_SITE_VERIFICATION` | 任意のSearch Console確認値 |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | 旧編集補助ツールのBasic認証。両方未設定なら閉鎖（503） |
 

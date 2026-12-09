@@ -10,6 +10,8 @@ import Preloader from '@/components/motion/Preloader'
 import MotionProvider from '@/components/motion/MotionProvider'
 import TokyoClock from '@/components/motion/TokyoClock'
 import { BookingContactLink, BookingMessageTemplate } from '@/components/BookingContact'
+import GoogleAnalytics from '@/components/GoogleAnalytics'
+import { BOOKING_GA_TRACKING_ID } from '@/lib/gtag'
 
 export const metadata: Metadata = {
   title: 'コンディショニング・パーソナルトレーニング',
@@ -139,6 +141,7 @@ function Label({ index, children, light = false }: { index: string; children: Re
 export default function Home() {
   return (
     <>
+      {BOOKING_GA_TRACKING_ID && <GoogleAnalytics ga_id={BOOKING_GA_TRACKING_ID} bookingOnly />}
       <Preloader />
       <Header />
       <main className="bg-white text-deep">
