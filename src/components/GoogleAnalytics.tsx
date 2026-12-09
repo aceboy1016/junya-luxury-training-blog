@@ -4,9 +4,10 @@ import Script from 'next/script'
 
 interface GoogleAnalyticsProps {
   ga_id: string
+  bookingOnly?: boolean
 }
 
-const GoogleAnalytics = ({ ga_id }: GoogleAnalyticsProps) => {
+const GoogleAnalytics = ({ ga_id, bookingOnly = false }: GoogleAnalyticsProps) => {
   // プレースホルダーIDの場合は何も表示しない
   if (!/^G-[A-Z0-9]+$/.test(ga_id) || ga_id === 'G-XXXXXXXXXX') {
     if (process.env.NODE_ENV === 'development') {
@@ -23,16 +24,17 @@ const GoogleAnalytics = ({ ga_id }: GoogleAnalyticsProps) => {
         src={`https://www.googletagmanager.com/gtag/js?id=${ga_id}`}
       />
       <Script
-        id="google-analytics"
+        id={bookingOnly ? 'google-analytics-booking' : 'google-analytics'}
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
+            window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
             gtag('js', new Date());
             gtag('config', '${ga_id}', {
               page_title: document.title,
-              page_location: window.location.href,
+              page_location: ${bookingOnly ? 'window.location.origin + window.location.pathname' : 'window.location.href'},
+              ${bookingOnly ? 'send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,' : ''}
             });
           `,
         }}

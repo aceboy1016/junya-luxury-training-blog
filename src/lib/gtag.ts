@@ -1,5 +1,6 @@
 // Google Analytics gtag functions
 export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID || ''
+export const BOOKING_GA_TRACKING_ID = process.env.NEXT_PUBLIC_BOOKING_GA_ID || ''
 
 // https://developers.google.com/analytics/devguides/collection/gtagjs/pages
 export const pageview = (url: URL) => {
@@ -74,7 +75,12 @@ export const trackContactFormSubmit = () => {
 }
 
 export const trackBookingContactClick = (channel: 'line' | 'email') => {
-  event(channel === 'line' ? 'booking_line_click' : 'booking_email_click', {
-    event_category: 'Booking',
-  })
+  const action = channel === 'line' ? 'booking_line_click' : 'booking_email_click'
+  if (BOOKING_GA_TRACKING_ID) {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', action, { send_to: BOOKING_GA_TRACKING_ID, event_category: 'Booking' })
+    }
+    return
+  }
+  event(action, { event_category: 'Booking' })
 }
