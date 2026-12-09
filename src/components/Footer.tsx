@@ -1,4 +1,5 @@
 import { siteConfig } from '@/config/site'
+import { studios } from '@/config/studios'
 import Link from 'next/link'
 import TokyoClock from '@/components/motion/TokyoClock'
 
@@ -39,14 +40,12 @@ const Footer = () => {
 
           <div className="col-span-2 md:col-span-3 md:col-start-10 lg:col-span-2 lg:col-start-11 space-y-6 text-sm">
             <p className="font-outfit text-[10px] font-semibold tracking-[0.4em] uppercase text-deep/50">Studios</p>
-            <div>
-              <p>HALLEL 半蔵門</p>
-              <p className="text-deep/50 text-xs mt-1 leading-relaxed">東京都千代田区一番町10-8</p>
-            </div>
-            <div>
-              <p>HALLEL 恵比寿</p>
-              <p className="text-deep/50 text-xs mt-1 leading-relaxed">東京都渋谷区恵比寿南2-3-11</p>
-            </div>
+            {studios.map((studio) => (
+              <div key={studio.slug}>
+                <p>{studio.name}</p>
+                <p className="text-deep/50 text-xs mt-1 leading-relaxed">東京都{studio.addressLocality}{studio.streetAddress}</p>
+              </div>
+            ))}
             <a href={`mailto:${siteConfig.contact.email}`} className="link-underline inline-block font-outfit text-breeze-600">
               {siteConfig.contact.email}
             </a>

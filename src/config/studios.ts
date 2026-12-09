@@ -1,0 +1,26 @@
+export const studios = [
+  {
+    slug: 'hanzomon',
+    name: 'HALLEL 半蔵門店',
+    postalCode: '102-0082',
+    addressLocality: '千代田区',
+    streetAddress: '一番町7-1 一番町ビルヂング 3F',
+    station: '半蔵門駅',
+    minutes: 1,
+    access: '東京メトロ半蔵門線「半蔵門駅」5番出口から徒歩1分',
+    official: 'https://hallel.jp/gym/hanzomon.html',
+    map: 'https://maps.app.goo.gl/bbcK938PKTXxdJf68',
+  },
+  {
+    slug: 'ebisu',
+    name: 'HALLEL 恵比寿店',
+    postalCode: '150-0021',
+    addressLocality: '渋谷区',
+    streetAddress: '恵比寿西2-11-9 プラネックスボルタ1階',
+    station: '恵比寿駅',
+    minutes: 3,
+    access: 'JR「恵比寿駅」西口・東口、または日比谷線2番出口から徒歩約3分',
+    official: 'https://hallel.jp/gym/ebisu.html',
+    map: 'https://maps.app.goo.gl/CcZucwdiv5KbxALW6',
+  },
+]
