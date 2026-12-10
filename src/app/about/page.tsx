@@ -1,3 +1,4 @@
+import { career } from '@/config/career'
 import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -79,12 +80,8 @@ export default function AboutPage() {
               Career <span className="text-zinc-300 italic font-light lowercase">Journey</span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 border-l border-zinc-200 pl-12 relative">
-              {[
-                { y: '2014-2018', t: '都内フィットネスクラブ勤務', d: 'パーソナルトレーニングの指導を担当。' },
-                { y: '現在', t: 'TOPFORM 店長', d: 'レンタルジム「HALLEL」の立ち上げに参画し、現在もTOPFORMの店長として活動。六本木のジムでもトレーナーとして活動。' },
-                { y: 'Current', t: '湘南学院高等学校 男子バレー部', d: 'ストレングストレーナーとして、次世代のアスリートの身体能力向上と怪我予防に貢献。' },
-              ].map(tl => (
-                <div key={tl.y} className="relative group">
+              {career.map(tl => (
+                <div key={tl.t} className="relative group">
                   <div className="absolute -left-[54px] top-4 w-4 h-4 bg-navy-500 rounded-full group-hover:scale-150 transition-transform duration-500" />
                   <div className="text-[10px] font-black text-navy-300 font-outfit tracking-widest uppercase mb-4">{tl.y}</div>
                   <h3 className="text-2xl font-black text-navy-500 uppercase tracking-tighter mb-6">{tl.t}</h3>

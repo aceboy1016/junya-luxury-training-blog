@@ -1,3 +1,4 @@
+import { career } from '@/config/career'
 import { siteConfig } from '@/config/site'
 import { bookingMessage } from '@/config/booking'
 import { studios } from '@/config/studios'
@@ -57,7 +58,7 @@ const firstSessionFaq = [
   { question: '何を持っていけばいいですか？', answer: '飲み物とタオルをご持参ください。両店舗にウェア・タオル・シューズのレンタルがあります。室内シューズやレンタルについては、お申し込み時にご確認ください。' },
   { question: 'どんな服装がいいですか？', answer: 'Tシャツやストレッチのきくパンツなど、動きやすい服装がおすすめです。両店舗に更衣室があります。' },
   { question: 'トレーニング初心者でも大丈夫ですか？', answer: 'はい。初回はカウンセリングと動きの確認から始め、運動経験や目標に合わせて内容を調整します。' },
-  { question: '支払いはどうすればいいですか？', answer: '初回は60分13,200円（税込）です。お支払いは当日のカード払いのみです。' },
+  { question: '支払いはどうすればいいですか？', answer: 'お支払いは当日のカード払いのみです。' },
   { question: '日程変更やキャンセルはどうすればいいですか？', answer: 'キャンセルはご予約の前日23:00までに、お申し込み時のLINEまたはメールへご連絡ください。日程変更のご相談も同じ窓口で承ります。' },
 ]
 
@@ -84,13 +85,6 @@ const stats = [
   { n: '3000+', l: '指導実績', e: 'Sessions' },
   { n: '95%', l: '継続率', e: 'Retention' },
   { n: '10+', l: '年の経験', e: 'Years' },
-]
-
-const timeline = [
-  { y: '2014 — 2018', t: '都内フィットネスクラブ勤務', d: 'パーソナルトレーニングの指導を担当。' },
-  { y: 'Current', t: 'TOPFORM 店長', d: 'レンタルジム「HALLEL」の立ち上げに参画し、現在もTOPFORMの店長として活動。' },
-  { y: 'Current', t: '六本木での活動', d: '六本木のジムでもトレーナーとして活動。' },
-  { y: 'Current', t: '湘南学院高等学校 男子バレーボール部', d: 'ストレングストレーナーとしてチームに帯同。' },
 ]
 
 // 石原淳哉の活動（多角的に何をしている人かが一目でわかるように）
@@ -533,7 +527,7 @@ export default function Home() {
               </p>
               <div data-reveal className="mt-8 space-y-6 text-lg leading-relaxed font-medium text-zinc-600 max-w-2xl">
                 <p>単なるボディメイクにとどまらず、機能解剖学に基づいた「動ける身体づくり」と「痛みのない生活」を提供することを信条としています。</p>
-                <p>大手フィットネスクラブでの指導経験、スポーツ現場での帯同経験を経て、現在はTOPFORMの店長として活動しています。HALLELの恵比寿・半蔵門に加え、六本木のジムでもトレーナーとして活動しています。</p>
+                <p>大手フィットネスクラブでの指導やスポーツ現場での帯同を経て、現在はTOPFORMの半蔵門店・恵比寿店で店長を務めています。同グループのレンタルジム「HALLEL」の運営にも携わり、六本木の提携先「AGEM（アージム）」でもトレーナーとして活動しています。</p>
               </div>
 
               <dl data-stagger className="mt-14 grid grid-cols-2 lg:grid-cols-4 border-t border-zinc-200">
@@ -608,7 +602,7 @@ export default function Home() {
                 <span className="absolute left-0 top-2 bottom-2 w-px bg-zinc-200" aria-hidden>
                   <span data-draw="y" data-draw-scrub className="absolute inset-0 bg-breeze-500" />
                 </span>
-                {timeline.map((tl) => (
+                {career.map((tl) => (
                   <li key={tl.t} data-reveal className="relative pb-12 last:pb-0">
                     <span className="absolute -left-8 top-[0.55rem] -translate-x-1/2 w-[9px] h-[9px] rounded-full bg-breeze-50 border border-breeze-500" aria-hidden />
                     <p className="font-outfit text-xs font-semibold tracking-[0.25em] uppercase text-zinc-400">{tl.y}</p>
@@ -668,7 +662,6 @@ export default function Home() {
               はじめよう。
             </p>
             <p className="mt-8 max-w-xl text-base leading-relaxed">
-              初回セッションは60分、13,200円（税込）です。
               LINEまたはメールで、ご希望のスタジオ（HALLEL 恵比寿店・HALLEL 半蔵門店）と希望日時をお知らせください。
               こちらからの返信で予約が確定します。
             </p>
