@@ -609,7 +609,7 @@ export default function Home() {
                   <span data-draw="y" data-draw-scrub className="absolute inset-0 bg-breeze-500" />
                 </span>
                 {timeline.map((tl) => (
-                  <li key={tl.y} data-reveal className="relative pb-12 last:pb-0">
+                  <li key={tl.t} data-reveal className="relative pb-12 last:pb-0">
                     <span className="absolute -left-8 top-[0.55rem] -translate-x-1/2 w-[9px] h-[9px] rounded-full bg-breeze-50 border border-breeze-500" aria-hidden />
                     <p className="font-outfit text-xs font-semibold tracking-[0.25em] uppercase text-zinc-400">{tl.y}</p>
                     <h4 className="mt-2 text-xl md:text-2xl font-black tracking-tight">{tl.t}</h4>
