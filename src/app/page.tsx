@@ -396,7 +396,7 @@ export default function Home() {
                 <div className="relative aspect-[3/2] overflow-hidden bg-breeze-100">
                   <Image
                     src={s.photo}
-                    alt={`${s.name}のトレーニングスペース`}
+                    alt={s.photoAlt}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover"
