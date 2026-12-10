@@ -24,8 +24,37 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-breeze-100 text-deep overflow-hidden">
-      <div className="px-5 md:px-10 pt-24 md:pt-32">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-y-14 gap-x-6 pb-20 md:pb-28 border-b border-deep/10">
+      <div className="px-5 md:px-10 pt-10 md:pt-16">
+        <section aria-labelledby="footer-studios-title" className="grid gap-8 border-t border-deep/15 py-10 lg:grid-cols-[1fr_1.25fr] lg:py-16">
+          <div>
+            <h2 id="footer-studios-title" className="text-2xl font-bold tracking-tight md:text-4xl">恵比寿・半蔵門の店舗案内</h2>
+            <nav aria-label="初回セッションのご案内" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+              <Link href="/#contact" className="inline-flex min-h-11 items-center bg-deep px-4 text-white transition-colors hover:bg-navy-500">
+                初回の相談・お申し込み <span aria-hidden="true" className="ml-2">↗</span>
+              </Link>
+              <Link href="/#first-session-faq" className="inline-flex min-h-11 items-center underline underline-offset-4">初回FAQ</Link>
+            </nav>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {studios.map((studio) => (
+              <div key={studio.slug} className="flex flex-col items-start border border-deep/15 bg-white/60 p-5">
+                <h3 className="font-bold">{studio.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-700">東京都{studio.addressLocality}{studio.streetAddress}</p>
+                <a
+                  href={studio.map}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${studio.name}の地図を開く`}
+                  className="mt-auto inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+                >
+                  地図を開く <span aria-hidden="true" className="ml-1">↗</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-y-14 gap-x-6 pb-12 md:pb-16 border-b border-deep/10">
           <div className="col-span-2 md:col-span-5">
             <p className="font-outfit text-[10px] font-semibold tracking-[0.4em] uppercase text-deep/50 mb-6">Philosophy</p>
             <p className="palt text-2xl md:text-3xl font-bold leading-snug tracking-tight">
@@ -39,13 +68,6 @@ const Footer = () => {
           <FooterList title="Blog" items={journal} className="md:col-span-2" />
 
           <div className="col-span-2 md:col-span-3 md:col-start-10 lg:col-span-2 lg:col-start-11 space-y-6 text-sm">
-            <p className="font-outfit text-[10px] font-semibold tracking-[0.4em] uppercase text-deep/50">Studios</p>
-            {studios.map((studio) => (
-              <div key={studio.slug}>
-                <p>{studio.name}</p>
-                <p className="text-deep/50 text-xs mt-1 leading-relaxed">東京都{studio.addressLocality}{studio.streetAddress}</p>
-              </div>
-            ))}
             <a href={`mailto:${siteConfig.contact.email}`} className="link-underline inline-block font-outfit text-breeze-600">
               {siteConfig.contact.email}
             </a>

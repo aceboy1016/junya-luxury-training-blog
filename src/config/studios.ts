@@ -1,6 +1,7 @@
 export const studios = [
   {
     slug: 'hanzomon',
+    photo: '/studios/hallel-hanzomon.webp',
     name: 'HALLEL 半蔵門店',
     postalCode: '102-0082',
     addressLocality: '千代田区',
@@ -13,6 +14,7 @@ export const studios = [
   },
   {
     slug: 'ebisu',
+    photo: '/studios/hallel-ebisu.webp',
     name: 'HALLEL 恵比寿店',
     postalCode: '150-0021',
     addressLocality: '渋谷区',

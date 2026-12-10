@@ -87,9 +87,9 @@ const stats = [
 ]
 
 const timeline = [
-  { y: '2014 — 2018', t: '都内フィットネスクラブ勤務', d: '月間150本以上のセッションを担当し、エリア指名数No.1を獲得。' },
-  { y: '2018', t: 'フリーランスとして独立', d: 'パーソナルトレーナーとして独立。より一人ひとりに寄り添った指導を開始。' },
-  { y: '2019 — Present', t: 'TOPFORM / HALLEL 参画', d: 'コンディショニングジム「HALLEL」の立ち上げに参画。' },
+  { y: '2014 — 2018', t: '都内フィットネスクラブ勤務', d: 'パーソナルトレーニングの指導を担当。' },
+  { y: 'Current', t: 'TOPFORM 店長', d: 'レンタルジム「HALLEL」の立ち上げに参画し、現在もTOPFORMの店長として活動。' },
+  { y: 'Current', t: '六本木での活動', d: '六本木のジムでもトレーナーとして活動。' },
   { y: 'Current', t: '湘南学院高等学校 男子バレーボール部', d: 'ストレングストレーナーとしてチームに帯同。' },
 ]
 
@@ -146,15 +146,15 @@ export default function Home() {
       <Header />
       <main className="bg-white text-deep">
         {/* ─── 01 Hero ─── */}
-        <section id="home" className="relative min-h-[100svh] bg-breeze-50 text-deep overflow-hidden flex flex-col">
-          <div className="hero-glow" aria-hidden />
-          <div className="relative flex-1 grid grid-cols-12 gap-x-6 px-5 md:px-10 pt-28 md:pt-36 pb-10">
-            <div className="col-span-12 lg:col-span-8 flex flex-col justify-end order-2 lg:order-1 relative z-10">
-              <p data-hero="fade" className="font-outfit text-[11px] font-semibold tracking-[0.35em] uppercase text-zinc-500 mb-8 md:mb-12">
+        <section id="home" className="home-hero relative min-h-[100svh] bg-breeze-50 text-deep overflow-hidden flex flex-col">
+          <div className="hero-glow home-hero-glow" aria-hidden />
+          <div className="home-hero-grid relative flex-1 grid grid-cols-12 gap-x-6 px-5 md:px-10 pt-24 lg:pt-32 pb-10">
+            <div className="col-span-12 lg:col-span-8 flex flex-col justify-center order-2 lg:order-1 relative z-10">
+              <p data-hero="fade" className="font-outfit text-[11px] font-semibold tracking-[0.35em] uppercase text-zinc-600 mb-4 lg:mb-8">
                 Conditioning &amp; Personal Training — Hanzomon / Ebisu
               </p>
 
-              <h1 className="font-bold tracking-[-0.03em] leading-[1.08] text-[clamp(2.75rem,12.4vw,7.5rem)]">
+              <h1 className="font-bold tracking-[-0.03em] leading-[1.08] text-[clamp(2rem,10.5vw,5.65rem)]">
                 <span className="block overflow-hidden pb-[0.06em]">
                   <span data-hero="line" className="block">
                     「
@@ -177,7 +177,7 @@ export default function Home() {
                 </span>
               </h1>
 
-              <div className="mt-10 md:mt-12 flex flex-col md:flex-row md:items-end gap-8 md:gap-16">
+              <div className="mt-5 lg:mt-10 flex flex-col md:flex-row md:items-end gap-5 lg:gap-12">
                 <p data-hero="fade" className="text-base md:text-lg text-zinc-600 leading-relaxed max-w-xl">
                   変化を実感するから、自然と続けたくなる。
                   <br />
@@ -194,9 +194,10 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="col-span-12 lg:col-span-4 order-1 lg:order-2 flex lg:justify-end lg:items-start mb-10 lg:mb-0">
-              <figure className="relative w-[46vw] max-w-[240px] lg:w-full lg:max-w-[360px] ml-auto lg:ml-0">
-                <div data-hero="image" className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-gradient-to-b from-white via-breeze-50 to-breeze-200 ring-1 ring-breeze-200/70">
+            <div className="home-hero-visual relative isolate col-span-12 lg:col-span-4 order-1 lg:order-2 flex lg:justify-end mb-5 lg:mb-0">
+              <div className="home-hero-depth" aria-hidden />
+              <figure className="relative w-[45vw] max-w-[240px] lg:w-full lg:max-w-[340px] ml-auto lg:ml-0">
+                <div data-hero="image" className="home-hero-portrait relative aspect-[4/5] overflow-hidden rounded-t-full">
                   <Image
                     src="/junya-portrait-cut.webp"
                     alt="パーソナルトレーナー 石原淳哉"
@@ -383,7 +384,7 @@ export default function Home() {
               </h2>
             </div>
             <p data-reveal className="col-span-12 lg:col-span-4 lg:col-start-9 self-end text-base md:text-lg font-medium text-zinc-500 leading-relaxed">
-              都心の2拠点、コンディショニングジム「HALLEL」。最高水準のトレーニング体験を、通いやすい場所で。
+              初回セッションは、レンタルジム「HALLEL」の半蔵門店・恵比寿店でご案内しています。
             </p>
           </div>
 
@@ -396,33 +397,24 @@ export default function Home() {
                 rel="noopener noreferrer"
                 data-cursor="Map"
                 data-reveal
-                className="studio-card group relative block bg-breeze-100 text-deep hover:bg-breeze-500 hover:text-white transition-colors duration-700 ease-[cubic-bezier(.16,1,.3,1)] overflow-hidden p-7 md:p-10 min-h-[22rem] md:min-h-[36rem]"
+                className="group block overflow-hidden border border-deep/10 bg-breeze-50 text-deep transition-colors hover:bg-breeze-100"
               >
-                <div className="studio-grid" aria-hidden />
-                <div className="relative h-full flex flex-col justify-between min-h-[inherit]">
-                  <div className="flex justify-between font-outfit text-[10px] tracking-[0.3em] uppercase opacity-55">
-                    <span>Google Maps</span>
-                    <span className="transition-transform duration-700 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-                  </div>
-
+                <div className="relative aspect-[3/2] overflow-hidden bg-breeze-100">
+                  <Image
+                    src={s.photo}
+                    alt={`${s.name}のトレーニングスペース`}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-wrap items-start justify-between gap-4 p-6 md:p-8">
                   <div>
-                    <p className="font-outfit font-bold uppercase tracking-[-0.06em] leading-[0.85] text-[clamp(3rem,6.8vw,7rem)] studio-word">
-                      {s.slug}
-                    </p>
-                    <div className="mt-8 md:mt-10 grid grid-cols-[1fr_auto] items-end gap-6 border-t border-deep/15 group-hover:border-white/30 transition-colors duration-700 pt-6">
-                      <div>
-                        <h3 className="text-xl md:text-2xl font-black tracking-tight">{s.name}</h3>
-                        <p className="mt-2 text-sm opacity-60 leading-relaxed">〒{s.postalCode} 東京都{s.addressLocality}{s.streetAddress}</p>
-                      </div>
-                      <p className="text-right">
-                        <span className="block font-outfit font-black text-5xl md:text-6xl tracking-[-0.05em] leading-none">
-                          {s.minutes}
-                          <span className="text-lg font-semibold tracking-normal ml-1">min</span>
-                        </span>
-                        <span className="text-xs opacity-60">{s.station} 徒歩</span>
-                      </p>
-                    </div>
+                    <h3 className="text-xl font-bold tracking-tight md:text-2xl">{s.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-700">〒{s.postalCode} 東京都{s.addressLocality}{s.streetAddress}</p>
+                    <p className="mt-1 text-sm text-zinc-700">{s.station}から徒歩約{s.minutes}分</p>
                   </div>
+                  <span className="text-sm font-semibold underline underline-offset-4">地図を開く ↗</span>
                 </div>
               </a>
             ))}
@@ -541,15 +533,15 @@ export default function Home() {
               </p>
               <div data-reveal className="mt-8 space-y-6 text-lg leading-relaxed font-medium text-zinc-600 max-w-2xl">
                 <p>単なるボディメイクにとどまらず、機能解剖学に基づいた「動ける身体づくり」と「痛みのない生活」を提供することを信条としています。</p>
-                <p>大手フィットネスクラブでの指導経験、スポーツ現場での帯同経験を経て、現在は「HALLEL」にて、一般の方からアスリートまで幅広いクライアントの目標達成をサポートしています。</p>
+                <p>大手フィットネスクラブでの指導経験、スポーツ現場での帯同経験を経て、現在はTOPFORMの店長として活動しています。HALLELの恵比寿・半蔵門に加え、六本木のジムでもトレーナーとして活動しています。</p>
               </div>
 
-              <dl data-stagger className="mt-14 grid grid-cols-2 md:grid-cols-4 border-t border-zinc-200">
+              <dl data-stagger className="mt-14 grid grid-cols-2 lg:grid-cols-4 border-t border-zinc-200">
                 {[
-                  { n: '指名No.1', s: 'エリア実績' },
                   { n: '10年+', s: '指導歴' },
                   { n: '3000+', s: 'セッション数' },
-                  { n: 'NASM', s: '国際資格' },
+                  { n: 'NASM-PES', s: '国際資格' },
+                  { n: '認定カウンセラー', s: '臨床分子栄養医学会' },
                 ].map((q) => (
                   <div key={q.n} className="pt-6 pb-2 pr-4">
                     <dd className="font-black text-xl md:text-2xl tracking-tight">{q.n}</dd>
@@ -617,7 +609,7 @@ export default function Home() {
                   <span data-draw="y" data-draw-scrub className="absolute inset-0 bg-breeze-500" />
                 </span>
                 {timeline.map((tl) => (
-                  <li key={tl.y} data-reveal className="relative pb-12 last:pb-0">
+                  <li key={tl.t} data-reveal className="relative pb-12 last:pb-0">
                     <span className="absolute -left-8 top-[0.55rem] -translate-x-1/2 w-[9px] h-[9px] rounded-full bg-breeze-50 border border-breeze-500" aria-hidden />
                     <p className="font-outfit text-xs font-semibold tracking-[0.25em] uppercase text-zinc-400">{tl.y}</p>
                     <h4 className="mt-2 text-xl md:text-2xl font-black tracking-tight">{tl.t}</h4>
@@ -648,7 +640,7 @@ export default function Home() {
               <dl className="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-200 border border-zinc-200">
                 {[
                   { t: 'Education', n: '日本大学文理学部\n体育学科 卒業' },
-                  { t: 'Certification', n: '全米スポーツ医学協会\nNASM-PES' },
+                  { t: 'Certification', n: '全米スポーツ医学協会 NASM-PES\n臨床分子栄養医学会 認定カウンセラー' },
                 ].map((q) => (
                   <div key={q.t} className="bg-breeze-50 p-7">
                     <dt className="font-outfit text-[10px] font-semibold tracking-[0.3em] uppercase text-zinc-400">{q.t}</dt>

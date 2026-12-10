@@ -316,3 +316,53 @@ figure:hover .portrait-tone, [data-clip]:hover .portrait-tone { filter: saturate
 .no-scrollbar::-webkit-scrollbar { display: none; }
 input[type='search']::-webkit-search-cancel-button { display: none; }
 
+
+/* 青い光と薄い円弧をポートレートの後ろに重ねる。 */
+.home-hero { isolation: isolate; }
+.home-hero .home-hero-glow {
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 82% 34%, #bfdef2 0%, transparent 48%),
+    radial-gradient(ellipse at 8% 83%, #e0effa 0%, transparent 45%),
+    linear-gradient(150deg, #f9fcff 8%, #edf5fb 68%, #e7f2fa);
+  filter: none;
+  animation: none;
+}
+.home-hero-grid { align-items: center; }
+.home-hero-depth {
+  position: absolute;
+  z-index: -1;
+  inset: -25% -15% -14% -37%;
+  pointer-events: none;
+  background: repeating-radial-gradient(ellipse 42% 47% at 57% 52%, transparent 0% 21%, rgb(56 112 155 / 16%) 22%, transparent 23% 34%);
+  mask-image: radial-gradient(ellipse at 57% 52%, #000 13%, rgb(0 0 0 / 72%) 52%, transparent 75%);
+  transform: translate3d(var(--depth-x, 0px), var(--depth-y, 0px), 0);
+  transition: transform .65s cubic-bezier(.2,.65,.3,1);
+}
+.home-hero-portrait {
+  border: 1px solid rgb(255 255 255 / 58%);
+  box-shadow: 0 18px 60px rgb(43 83 121 / 19%);
+  background: radial-gradient(ellipse at 50% 45%, #e9f5fc 16%, #afcfe6 78%, #a2c6e1);
+}
+.home-hero-portrait img {
+  translate: var(--photo-x, 0px) 0;
+  transition: translate .65s cubic-bezier(.2,.65,.3,1);
+}
+.home-hero .btn-circle { width: 7rem; height: 7rem; }
+.home-hero h1 .text-breeze-500 { color: #3476a6; }
+@media (max-width: 1023px) {
+  .home-hero .btn-circle {
+    width: max-content;
+    height: auto;
+    min-height: 48px;
+    padding: .625rem 1.125rem;
+    align-self: flex-start;
+    background-color: white;
+  }
+  .home-hero .btn-circle span { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-depth, .home-hero-portrait img { transition: none; }
+  .home-hero .scroll-cue::after { animation: none; }
+}
