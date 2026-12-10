@@ -224,6 +224,24 @@ export default function MotionProvider() {
           .fromTo('[data-hero="image"] img', { scale: 1.4 }, { scale: 1, duration: 2.6 }, 0.15)
       })
     }
+    const hero = document.querySelector<HTMLElement>('.home-hero')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const moveHero = (event: PointerEvent) => {
+      if (!hero || !finePointer.matches || event.pointerType === 'touch') return
+      const bounds = hero.getBoundingClientRect()
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5
+      hero.style.setProperty('--depth-x', `${x * 28}px`)
+      hero.style.setProperty('--depth-y', `${y * 20}px`)
+      hero.style.setProperty('--photo-x', `${x * -7}px`)
+    }
+    const resetHero = () => {
+      hero?.style.removeProperty('--depth-x')
+      hero?.style.removeProperty('--depth-y')
+      hero?.style.removeProperty('--photo-x')
+    }
+    hero?.addEventListener('pointermove', moveHero, { passive: true })
+    hero?.addEventListener('pointerleave', resetHero)
     window.addEventListener('hero:play', playHero, { once: true })
     if ((window as any).__heroReady) playHero()
 
@@ -234,6 +252,9 @@ export default function MotionProvider() {
 
     return () => {
       document.removeEventListener('click', onAnchor)
+      hero?.removeEventListener('pointermove', moveHero)
+      hero?.removeEventListener('pointerleave', resetHero)
+      resetHero()
       window.removeEventListener('hero:play', playHero)
       window.removeEventListener('load', refresh)
       ctx.revert()

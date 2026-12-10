@@ -33,8 +33,8 @@ export default function AboutPage() {
               <p className="text-xl md:text-2xl text-white font-medium italic border-l-8 border-navy-500 pl-12 max-w-xl leading-relaxed mb-12">
                 「ホネカワスネオ」と呼ばれた過去から、トレーニングを通じて人生を変えた経験を持つ。
               </p>
-              <div className="grid grid-cols-3 gap-12 border-t border-white/10 pt-12">
-                {[{ n: '3000+', l: 'Sessions' }, { n: '10+', l: 'Years' }, { n: 'NASM', l: 'PES' }].map(s => (
+              <div className="grid grid-cols-2 gap-6 border-t border-white/10 pt-12">
+                {[{ n: '3000+', l: 'Sessions' }, { n: '10+', l: 'Years' }, { n: 'NASM-PES', l: '資格' }, { n: '認定カウンセラー', l: '臨床分子栄養医学会' }].map(s => (
                   <div key={s.l}>
                     <div className="text-3xl font-black text-navy-400 font-outfit">{s.n}</div>
                     <div className="text-[8px] font-bold text-zinc-500 tracking-widest uppercase mt-2">{s.l}</div>
@@ -80,8 +80,8 @@ export default function AboutPage() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 border-l border-zinc-200 pl-12 relative">
               {[
-                { y: '2014-2018', t: '都内フィットネスクラブ勤務', d: '月間150本以上のセッションを担当。エリア指名数No.1を達成し、多くの運動初心者の方をサポート。' },
-                { y: '2018-Present', t: 'フリーランス・HALLEL参画', d: 'より専門的なコンディショニングを追求。TOPFORMの前身から現在まで、一貫して「機能的な身体づくり」を指導。' },
+                { y: '2014-2018', t: '都内フィットネスクラブ勤務', d: 'パーソナルトレーニングの指導を担当。' },
+                { y: '現在', t: 'TOPFORM 店長', d: 'レンタルジム「HALLEL」の立ち上げに参画し、現在もTOPFORMの店長として活動。六本木のジムでもトレーナーとして活動。' },
                 { y: 'Current', t: '湘南学院高等学校 男子バレー部', d: 'ストレングストレーナーとして、次世代のアスリートの身体能力向上と怪我予防に貢献。' },
               ].map(tl => (
                 <div key={tl.y} className="relative group">
