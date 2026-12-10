@@ -1,7 +1,8 @@
 export const studios = [
   {
     slug: 'hanzomon',
-    photo: '/studios/hallel-hanzomon.webp',
+    photo: '/studios/hallel-hanzomon-training-floor.webp',
+    photoAlt: 'HALLEL 半蔵門店のトレーニングフロア。ダンベルラックとトレーニングマシンが並ぶ室内',
     name: 'HALLEL 半蔵門店',
     postalCode: '102-0082',
     addressLocality: '千代田区',
@@ -14,7 +15,8 @@ export const studios = [
   },
   {
     slug: 'ebisu',
-    photo: '/studios/hallel-ebisu.webp',
+    photo: '/studios/hallel-ebisu-reception.webp',
+    photoAlt: 'HALLEL 恵比寿店の受付。HALLELのロゴと木目の床、照明のあるエントランス',
     name: 'HALLEL 恵比寿店',
     postalCode: '150-0021',
     addressLocality: '渋谷区',
